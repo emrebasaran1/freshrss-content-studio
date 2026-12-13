@@ -2,66 +2,48 @@
 
 [English](README.md) · Türkçe
 
-**Haberler, YouTube, Bültenler ve Bloglar** için tek eklenti. Minimalist, Brutalism, Luxury ve Blue Face temalarının her birinde **Gündüz, Gece ve Dark** bulunur. Akış bağlantıları ve görünüm seçenekleri, temanın kaplama rengi ve köşe biçimiyle çevrili tek bir panelde durur. Minimalist ve Blue Face, yavaşça hareket eden yumuşak bir ışık zemini kullanır.
+Haber, bülten ve blog oku, YouTube izle, podcast dinle. Her akış kendi FreshRSS hesabındaki bir kategoriye bağlanır. Göstergeler paneline takip etmek istediğin serileri ekleyebilirsin.
 
-<p align="center">
-  <img src="docs/desktop-news-minimal-night.jpg" alt="Masaüstü: Haberler, Minimalist Gece" width="49%">
-  <img src="docs/desktop-youtube-blue-face-night.jpg" alt="Masaüstü: YouTube ızgarası, Blue Face Gece" width="49%">
-</p>
-<p align="center">
-  <img src="docs/mobile-news-brutalism-day.jpg" alt="Telefon: Haberler, Brutalism Gündüz" width="32%">
-  <img src="docs/mobile-youtube-blue-face-day.jpg" alt="Telefon: YouTube, Blue Face Gündüz" width="32%">
-  <img src="docs/mobile-newsletters-luxury-night.jpg" alt="Telefon: Bültenler, Luxury Gece" width="32%">
+<p>
+  <img src="docs/screenshots/news.png" width="68%" alt="News">
+  <img src="docs/screenshots/podcasts-mobile.png" width="26%" alt="Podcasts">
 </p>
 
-<sub>Ekran görüntüleri geliştiricinin kendi abonelikleriyle alındı. Başlıklar, görseller ve kanal görselleri yayıncılarına aittir.</sub>
+Örnek haberler ve podcast ilerlemesi, sentetik FreshRSS demosundan.
 
-## Amaç
+## Hızlı kurulum
 
-Kaynaklarını tek yerde toplarken her içerik türünü rahatça okuyabileceğin veya izleyebileceğin bir alan sunmak: haberlerde kompakt akış, uzun yazılarda yan panel, videolarda FreshRSS içinde izleme. Kendi aboneliklerini yönettiğin, farklı temalarla kişiselleştirebildiğin sade bir okuma alanı.
+1. Projenin **GitHub → Releases → v1.0.0** sayfasından **content-studio-1.0.0.zip** dosyasını indir ve aç.
+2. **xExtension-ContentStudio** klasörünü FreshRSS’in extensions dizinine kopyala. Eklentinin metadata.json dosyası bu klasörün içinde olmalı.
+3. **Ayarlar → Eklentiler → Content Studio** üzerinden eklentiyi etkinleştir ve ayarlarını aç.
+4. **Haberler**, **YouTube**, **Bültenler**, **Bloglar** ve **Podcastler** için ayrı ayrı mevcut kategori seç. Boş bıraktığın akışlar gizlenir. Podcast için özgün program RSS adreslerini bir FreshRSS kategorisine ekleyebilirsin.
+5. Ayarları kaydet ve normal akış görünümünü yenile. Üstteki akış bağlantılarını ve görünüm seçeneklerini kullan.
 
-## Neler var?
+Alternatif olarak **Code → Download ZIP** ile indirip yalnızca içteki **xExtension-ContentStudio** klasörünü kopyala. Güncellerken eklentiyi devre dışı bırak, klasörü tamamen değiştir ve yeniden etkinleştir. Kategori eşleştirmelerini kontrol et.
 
-Üstte tek panel (ilk satırda akışlar, altında Gündüz/Gece/Dark ve temalar; telefonda iki sütun), kapaklı ve kompakt akış, haber gruplama, konu/favori/kaynak simgeleri, tek açık yazı, Bloglar ve Bültenler için yan panel, akış içinde haber okuma, gömülü YouTube izleme ekranı, makale içi görseller ve videolar, düzgün kaydırılabilen tablolar, isteğe bağlı tam metin, Linkding ve seçerek MeTube indirmesi.
+**☰ Kaynaklar** aboneliklerini açar. **◐** tema satırını gösterir veya gizler. **⚙ → Content Studio · Araçlar** üzerinden FreshRSS kontrollerine, konu filtresine ve etkinleştirdiysen model incelemesine ulaşabilirsin. Haberler şeridinde elle eklenen serilerin son değeri ve değişimi görünür. Uzak seriler seçildiğinde yüklenir.
 
-Telefonda tarayıcının üst ve alt çubukları temanın rengini alır, ayarlar menüsü dişlinin altında açılır, FreshRSS'in sabit alt çubuğu gizlenir ve okuyucu gömülü videolara YouTube'un kendi düğmelerinin sığacağı genişliği verir.
+Docker kurulumunda klasörü /var/www/FreshRSS/extensions/xExtension-ContentStudio yoluna bağlayabilir veya kendi kalıcı extensions dizinine kopyalayabilirsin. Aynı kategorilerde görünümü değiştiren diğer eklentileri kapat.
 
-Eklenti arayüzü ile ayarları Türkçe, İngilizce, Almanca, Fransızca, İspanyolca ve Basitleştirilmiş Çince destekler. Yazıları çevirmez; FreshRSS'in kendi menülerinin dilini de FreshRSS belirler.
+**FreshRSS 1.30.4** ile test edildi. PHP 8.1+ ve DOM, mbstring, cURL gerekir. Oynatma eşitlemesi, model sonucu içe aktarma, göstergeler ve isteğe bağlı tam metin için FreshRSS oturumu gerekir.
 
-## Kurulum
+## Özellikler
 
-[Sürümler sayfasından](https://github.com/emrebasaran1/freshrss-content-studio/releases) kurulum ZIP’ini indir ve aç. İçindeki eklenti klasörünü kullan.
+- **Haberler:** Kapaklı kartlar, akış içinde okuma, konu seçimi, başlık süzme ve benzer haberleri gruplama. İstersen model çıktısıyla gruplamayı ve süzmeyi iyileştirebilirsin.
+- **YouTube:** Kapatınca duran oynatıcı, yüklü öğelerde arama, izlendi filtresi ve kaldığın yerden devam etme.
+- **Bültenler ve Bloglar:** Ayrı okuyucu paneli, isteğe bağlı tam metin ve kaynak bağlantıları.
+- **Podcastler:** RSS ekinden oynatma, 5 ve 15 saniye ileri/geri, dinleme durumu ve kaldığın yerden devam etme.
+- **Göstergeler:** Kendi tarih/değer serilerin ya da herkese açık HTTPS CSV/JSON kaynağından gelen seriler için grafik ve tablo.
+- **Görünüm:** Minimalist, Brutalism, Luxury, Uygulamaya özel, Blue Face ve iOS. Her temada Gündüz, Gece ve Dark modları bulunur.
 
-1. `xExtension-ContentStudio` klasörünü FreshRSS'in `extensions` klasörüne kopyala.
-2. **Ayarlar → Eklentiler → Content Studio** üzerinden etkinleştir ve ayarlarını aç.
-3. Dört bölüm için kendi mevcut kategorilerini seç. Her bölüm farklı bir kategoriyle eşleştirilir; boş olan gösterilmez. Kaynaklarını FreshRSS üzerinden eklemeye devam et.
-4. Kaydet, akış sayfasını yenile, tema ve modu seç.
+Aynı FreshRSS hesabıyla açılan cihazlarda oynatma konumu eşitlenir. Eşitlemeyi ayarlardan kapatabilir ve **Oynatma geçmişi** düğmesinden kayıtları temizleyebilirsin. Ses ve video, özgün kaynağından oynatılır.
 
-FreshRSS **1.30.1** üzerinde denendi. PHP 8.1+, DOM, mbstring ve cURL gerekir. Normal/okuma görünümünü kullan. Genel görünümde geliştirilmiş kartlar desteklenmez. Aynı kategorilerde Youlag veya başka yerleşim eklentilerini kapat; bu paket Youlag'a bağlı değildir.
+## İsteğe bağlı ayarlar
 
-## İsteğe bağlı özellikler
+**Göstergeler:** Ayarlardaki JSON alanına [örnekteki](README.md#indicators) gibi tarih/değer satırları koy. Bir HTTPS kaynak kullanacaksan url ve format alanlarını gir. CSV başlığı date,value olmalı. JSON, aynı alanları içeren bir dizi veya points alanı içeren bir nesne olabilir. Özel erişim anahtarı gerektiren kaynağı eklentiye girme. Veriyi önceden hazırlayıp tarih/değer olarak ekleyebilirsin.
 
-- **Linkding:** kendi yeni bağlantı sayfası adresini gir. Kaydetme düğmesi seçtiğin yazının adresini ve başlığını Linkding'e açar. Hesap oturumu Linkding'de kalır.
-- **MeTube:** kendi adresini gir. İndirme yalnızca sen videoyu ve kaliteyi seçip onayladığında başlar. CORS veya aynı kaynakta ters vekil gerekir. MeTube canlı servis bağlantısı sürüm testinde denenmedi. Çözünürlük seçimi üst sınırdır; kaynakta bulunmayan kalite üretilmez.
-- **Tam metin:** varsayılan kapalıdır. Açıp kaynakların tam alan adlarını izin listesine ekle. Yönlendirmeler başka alan adına gidiyorsa ona da izin gerekir. Yalnızca açık HTTPS içerik alınır. Kaynaklara göre XPath seçilebilir; alan adına göre JSON eşlemesi de desteklenir. Örnekler [İngilizce rehberde](README.md).
-- **Filtre:** istenmeyen ve ilgi ifadeleri boş başlar; kendi ifadelerini virgülle ekle. İlgi ifadesi, istenmeyen ifadenin önüne geçer. Filtreler yazıları silmez.
+**Model ile haber inceleme:** Ayarı aç, Haberler’den bir başlık grubu dışa aktar ve dosyayı paylaşmadan önce incele. Modelin döndürdüğü JSON’u içe aktarınca gruplar, konu etiketleri ve gizlenecek başlıklar uygulanır. Eklenti kendiliğinden bir model çağırmaz. [Türkçe model kurulumu](docs/MODELS.tr.md)
 
-Haberlerde tam metin düğmeyle alınır. Bloglar ve Bültenler'de özellik açıksa yazı açılınca alınır. Hata olursa mevcut akış içeriği korunur. Sonuç 24 saat önbelleklenir. Abonelik çerezleri veya kişisel hesap bağlantıları bu pakette bulunmaz; ücretli içeriğin tamamını getirme garantisi yoktur.
+**Linkding ve tam metin:** Linkding’e kaydetmek için kendi yeni yer imi adresini ayarlara yaz. Tam metin için izin verdiğin genel HTTPS kaynak ve yönlendirme alan adlarını tek tek ekle. Metin alınamazsa RSS özeti kullanılabilir.
 
-## Bilinmesi gerekenler
-
-Haber gruplama yalnızca yüklenmiş kayıtların başlıklarını karşılaştırır. Tarihler varsa 36 saatlik pencere kullanır. Yapay zekâ değildir; farklı anlatılmış aynı haberi kaçırabilir veya yanlış eşleştirebilir. Diğer kaynaklar düğmeyle görülebilir. Tek kaynak görünümü ve arama sonuçları gruplanmaz.
-
-Video oynatımı kaynağın gömmeye izin vermesine, tarayıcıya ve içerik engelleyicilere bağlıdır. Kanal simgesi için FreshRSS'in mevcut kaynak simgesi kullanılır. Telefonun YouTube engelleme kuralları bu paketin parçası değildir.
-
-Sunucu adresi, hesap, çerez, anahtar, özel akış, veritabanı, çalışma önbelleği veya araştırma/piyasa modülü içermez. Otomatik indirme, zamanlanmış arama, telemetri ve harici yazı tipi yoktur.
-
-## Kaldırma
-
-Eklentiyi kapat, sonra klasörünü kaldır. Kaynaklar, yazılar, favoriler ve kategoriler korunur. Tarayıcı görünüm tercihleri `content-studio-theme` ve `content-studio-tone` anahtarlarında tutulur. 0.1.0'da seçilmiş Nautilus teması Luxury olarak açılır. Yazıların tam metin önbellekleri, yazılar temizlenene kadar kalabilir.
-
-## Yayına hazırlık
-
-Test ve sınırlar için [TEST-REPORT](docs/TEST-REPORT.md), GitHub'a yükleme adımları için [RELEASING](docs/RELEASING.md) dosyalarına bak. Ana klasörü GitHub deposu olarak yükle; FreshRSS'e kurarken yalnızca `xExtension-ContentStudio` klasörünü kullan.
-
-Lisans: GPL-3.0-or-later. [Youlag](https://github.com/civilblur/youlag) kullanım fikrine ilham verdi; bu paket Youlag'ın kod paketini veya görsellerini içermez. Saat markalarıyla bağlantılı değildir.
+Eklentiyi devre dışı bırakınca standart FreshRSS görünümü geri gelir. Kayıtlı konumları ve model sınıflandırmalarını temizlemek için kendi temizleme düğmelerini kullan. [Güvenlik ve veri akışı](SECURITY.md) · [Lisans](LICENSE)

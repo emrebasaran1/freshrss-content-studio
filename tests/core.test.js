@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict');
-const core=require('../xExtension-ContentStudio/static/core.js');
+const core=require('../xExtension-ContentStudio/static/headlines.js');
 assert.equal(core.videoId('https://www.youtube.com/watch?v=M7lc1UVf-VE'),'M7lc1UVf-VE');
 assert.equal(core.videoId('https://youtu.be/M7lc1UVf-VE'),'M7lc1UVf-VE');
 assert.equal(core.videoId('https://youtube.com.attacker.example/watch?v=M7lc1UVf-VE'),null);

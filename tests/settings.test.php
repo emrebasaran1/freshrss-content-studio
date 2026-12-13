@@ -16,11 +16,12 @@ class Minz_Request{
 require __DIR__.'/../xExtension-ContentStudio/extension.php';
 $e=new ContentStudioExtension();
 foreach(['en','tr','de','fr','es','zh'] as $language){
- Minz_Request::$params=['_csrf'=>'fixture-csrf','language'=>$language,'news'=>'21','youtube'=>'35','newsletters'=>'44','blogs'=>'56','article_xpath'=>'{"example.org":"//div[@id=\"article\"]"}','linkding'=>'https://example.org/new?a=1&b=2','threshold'=>'0.62'];
+ Minz_Request::$params=['_csrf'=>'fixture-csrf','language'=>$language,'news'=>'21','youtube'=>'35','newsletters'=>'44','blogs'=>'56','podcasts'=>'57','model_review'=>'1','article_xpath'=>'{"example.org":"//div[@id=\"article\"]"}','linkding'=>'https://example.org/new?a=1&b=2','threshold'=>'0.62'];
  $e->handleConfigureAction();if($e->language()!==$language)throw new RuntimeException('Language save failed');
  if($e->config()['article_xpath']!==Minz_Request::$params['article_xpath'])throw new RuntimeException('XPath JSON was escaped');
  if($e->config()['linkding']!==Minz_Request::$params['linkding'])throw new RuntimeException('URL was escaped');
- if(!isset(ContentStudioExtension::messages($language)['download']))throw new RuntimeException('Translation missing');
+ if($e->config()['podcasts']!==57||!$e->config()['model_review'])throw new RuntimeException('New options were not saved');
+ if(!isset(ContentStudioExtension::messages($language)['podcasts']))throw new RuntimeException('Translation missing');
 }
 $e->values['language']='auto';if($e->language()!=='zh')throw new RuntimeException('Chinese auto language failed');
 Minz_Request::$params=['_csrf'=>'fixture-csrf','news'=>'21','blogs'=>'21'];

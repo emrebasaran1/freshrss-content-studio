@@ -23,5 +23,27 @@ jobs:
           php tests/reader.test.php
           php tests/controller.test.php
           php tests/settings.test.php
+          php tests/state.test.php
+          python3 tests/news_review.test.py
       - name: Package and translation checks
-        run: python3 tools/check_release.py
+        run: |
+          python3 tools/build_release.py
+          python3 tools/check_release.py --archives
+  release:
+    needs: check
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Release Content Studio 1.0.0'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 tools/build_release.py && python3 tools/check_release.py --archives
+      - name: Publish verified packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v1.0.0 dist/content-studio-1.0.0.zip dist/content-studio-source-1.0.0.zip dist/SHA256SUMS \
+            --target "$GITHUB_SHA" --title "Content Studio 1.0.0" \
+            --notes "Download content-studio-1.0.0.zip and copy xExtension-ContentStudio into the FreshRSS extensions directory. Enable it and map your categories. This release includes five streams, configurable indicators, six themes, playback progress and optional model-assisted news review."

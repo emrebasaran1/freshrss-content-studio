@@ -2,112 +2,78 @@
 
 [English](README.md) · [Türkçe](README.tr.md)
 
-A focused reading and viewing interface for FreshRSS: **News, YouTube, Newsletters and Blogs** in one user extension.
+Read news, newsletters and blogs, watch YouTube, and listen to podcasts in one FreshRSS extension. An optional dashboard displays the indicators you configure. Each stream uses a category from your own account.
 
-Four appearances — **Minimalist, Brutalism, Luxury and Blue Face** — each offer Day, Night and Dark. Stream links and appearance controls share one framed panel in the selected theme's trim and corner geometry. Minimalist and Blue Face sit on a softly drifting light canvas; Brutalism retains its offset shadows.
-
-<p align="center">
-  <img src="docs/desktop-news-minimal-night-en.jpg" alt="Desktop: News in Minimalist Night" width="49%">
-  <img src="docs/desktop-youtube-blue-face-night-en.jpg" alt="Desktop: YouTube grid in Blue Face Night" width="49%">
-</p>
-<p align="center">
-  <img src="docs/mobile-news-brutalism-day-en.jpg" alt="Phone: News in Brutalism Day" width="32%">
-  <img src="docs/mobile-youtube-blue-face-day-en.jpg" alt="Phone: YouTube in Blue Face Day" width="32%">
-  <img src="docs/mobile-newsletters-luxury-night-en.jpg" alt="Phone: Newsletters in Luxury Night" width="32%">
+<p>
+  <img src="docs/screenshots/news.png" width="68%" alt="News">
+  <img src="docs/screenshots/podcasts-mobile.png" width="26%" alt="Podcasts">
 </p>
 
-<sub>Screenshots from the maintainer's own Turkish subscriptions; titles were translated into English for illustration, text inside images was not. Article titles, images and channel art belong to their publishers.</sub>
+Synthetic FreshRSS demo with sample headlines and a podcast progress marker.
 
-## Why Content Studio?
+## Quick start
 
-RSS brings your sources together; Content Studio gives each kind of content a place to read or watch comfortably. Browse headlines in a compact stream, read longer posts in a side panel, and keep video viewing in FreshRSS. The goal is a calmer personal reading space with expressive themes and control over your own subscriptions—not another hosted service.
+1. Download **content-studio-1.0.0.zip** from the project’s **GitHub → Releases → v1.0.0** page.
+2. Unzip it. Copy **xExtension-ContentStudio** into FreshRSS’s extensions directory. The extension’s metadata.json should be directly inside that folder.
+3. In FreshRSS, open **Settings → Extensions**, enable **Content Studio**, then open its settings.
+4. Select a different existing category for **News**, **YouTube**, **Newsletters**, **Blogs** and **Podcasts**. Leave a category blank to hide the stream. To make a Podcast category, add the original podcast RSS feeds to it in FreshRSS.
+5. Save and reload the normal feed view. Use the stream links to switch categories and the appearance controls to change theme or colour mode.
 
-## Features
+Alternatively, use **Code → Download ZIP** and copy only the inner **xExtension-ContentStudio** folder. When upgrading, disable the extension and replace its entire folder before enabling it again. Check your category assignments.
 
-- One top panel: stream links on the first row, then Day/Night/Dark and the theme row. It reflows to two columns on phones.
-- Four configurable streams, newest publication first. Map your own existing FreshRSS categories; no bundled subscriptions or fixed category IDs.
-- Compact article cards with covers, favorites, topic labels, source links, optional Linkding bookmarks and dates.
-- News expands in the stream. Blogs and newsletters open in a focused side reader (full width on phones). Only one reader is open at a time.
-- YouTube grid, deliberate embedded playback, and a watch screen opened in a new tab. Players are created only when selected and removed when closed.
-- Inline YouTube/Vimeo article videos, inline article images, duplicate cover suppression and horizontally scrollable tables.
-- Optional public full-text retrieval with per-source XPath, explicit allowed hosts and a 24-hour cache. Audio players, advertising markers and common promotional blocks are removed.
-- Adjustable duplicate-news grouping and keyword filters, without deleting entries. Priority phrases override unwanted phrases. Both lists start empty.
-- Optional podcast/transcript title filter.
-- Optional Linkding save links and MeTube download queue with manually selected quality. No automatic downloading.
-- Phone-friendly details: the browser status bar and toolbar take the active theme's colour, the settings menu drops down under its gear, FreshRSS's fixed bottom bar is hidden, and the reader gives embedded videos enough width for YouTube's own controls.
-- Extension interface and settings in **English, Turkish, German, French, Spanish and Simplified Chinese**. Automatic language falls back to English. FreshRSS itself controls its own menus and article languages.
+Use **☰ Sources** for subscriptions, **◐** to toggle themes and **⚙ → Content Studio · Tools** for topic filters. The News strip shows the latest two manual observations as a value and change. Select a remote series to load it on demand.
 
-## Install
+On Docker, mount the extracted folder at /var/www/FreshRSS/extensions/xExtension-ContentStudio or copy it into your existing persistent extensions mount. Use a folder that the web server can read. Other FreshRSS extensions can stay in their own folders. Disable competing layout extensions on the same categories.
 
-Download the [installable ZIP](https://github.com/emrebasaran1/freshrss-content-studio/releases/download/v0.2.2/content-studio-0.2.2.zip) from the [releases page](https://github.com/emrebasaran1/freshrss-content-studio/releases). Extract it first; use the extension folder inside.
+FreshRSS **1.30.4** is the integration test target. Use PHP 8.1+ with DOM, mbstring and cURL. A FreshRSS login is required for synced progress, model result imports, indicators and the optional public full-text reader. You can view basic cards without these options.
 
-Requirements: **FreshRSS 1.30.1** (tested), PHP 8.1+ with DOM, mbstring and cURL. Use the normal/reading feed view. The global overview is not supported by the enhanced cards.
+## What you can do
 
-1. Copy the folder `xExtension-ContentStudio` into your FreshRSS `extensions/` directory. The folder must contain `metadata.json` directly.
-2. In FreshRSS, open **Settings → Extensions**, enable **Content Studio**, then open its settings.
-3. Select an existing category for each of News, YouTube, Newsletters and Blogs. Different streams need different categories. Leave a selection blank to hide that stream. Manage feeds normally in FreshRSS.
-4. Save. Reload the feed page. Choose an appearance and Day, Night or Dark.
+- **News.** Browse compact cards, read in the stream, select topics, or keep only headlines that match your rules. Similar headlines are grouped locally. Use the optional model workflow for a second pass on which headlines cover the same concrete event.
+- **YouTube.** Open a player deliberately, search loaded entries or filter by playback state, and continue from your last saved position. Closing the player removes the embed and stops playback. Browser and publisher restrictions can affect individual embeds.
+- **Newsletters and blogs.** Read in a focused reading panel. Choose whether to enable on-demand full text from exact, public source hosts. The RSS version stays available if the source is restricted or unreachable.
+- **Podcasts.** Play episodes from standard RSS audio attachments. Skip by 5 or 15 seconds, filter by playback state, or pick an unfinished episode from Continue playing. Media files stream from their original source.
+- **Indicators.** Show a chart and table for each series you choose. Paste date/value observations or configure a public HTTPS CSV or JSON source. The dashboard starts empty.
+- **Appearance.** Minimalist, Brutalism, Luxury, App-specific, Blue Face and iOS themes each have Day, Night and Dark modes. The extension keeps its English, Turkish, German, French, Spanish and Simplified Chinese interface.
 
-For Docker, mount the extension folder at `/var/www/FreshRSS/extensions/xExtension-ContentStudio` or copy it to your existing persistent extension mount. Do not replace the whole extensions directory.
+**Playback sync** is enabled by default for signed-in readers. Use the same FreshRSS account on each device. Toggle it in extension settings for temporary, page-only positions. Use **Playback history** to clear your saved positions. No audio or video files are copied to FreshRSS.
 
-Disable other layout extensions, including Youlag, on the same categories: this release supplies its own card/grid/reader UI and does **not** require Youlag.
+## Optional setup
 
-## Optional services
+### Indicators
 
-**Linkding:** enter your own new-bookmark page URL, for example `https://bookmarks.example.org/bookmarks/new`. The button opens that service in a new tab with the selected article's URL and title. Authentication stays in Linkding; no API token is stored here.
+Paste this synthetic series into **Indicators JSON** in the extension settings:
 
-**MeTube:** enter your own base URL. Downloads are queued through its `/add` API only after pressing the queue button. A same-origin reverse proxy or a correctly configured CORS policy is required. Do not expose a downloader publicly just for this extension. Chosen resolution is a ceiling: availability depends on the source and downloader. MeTube integration is optional; its live API was not part of the isolated release test.
+~~~json
+[
+  {
+    "label": "Sample index",
+    "unit": "pts",
+    "points": [
+      {"date": "2026-01-01", "value": 100},
+      {"date": "2026-01-02", "value": 103},
+      {"date": "2026-01-03", "value": 101}
+    ]
+  }
+]
+~~~
 
-**Full text:** off by default. Enable it and list exact public HTTPS hostnames, including redirect destinations, for sources you trust. No cookies, subscriber credentials or authenticated proxy are included. Some sites require a specific article XPath. A simple XPath or a host-to-XPath JSON object is accepted:
+For a public source, replace points with url and format. Set format to csv for a file with a date,value header, or json for an array of the same date/value objects or an object containing a points array. Use a trusted public HTTPS URL on port 443. The dashboard loads the selected series when you press **Load series**. Requests do not include user credentials. Sources requiring API keys, cookies or authenticated proxies should be prepared outside the extension and added as data points.
 
-```json
-{
-  "example.org": "//article",
-  "www.example.org": "//div[@id='article-body']",
-  "default": "//article | //main"
-}
-```
+### News grouping and filtering with a model
 
-In News, request full text using its button. In Blogs/Newsletters, opening an article also requests it if enabled. On failure, the feed's existing content remains available. Only the extracted result is cached in a namespaced entry attribute; original feed content is not overwritten. Reader cache lives with the entry, expires after 24 hours, and is removed when the entry is deleted. Subscriber-only detection is conservative and cannot identify every paywall.
+Enable **News review with a model**. In News, open **⚙ → Content Studio · Tools → News review with a model** and export a batch. Check the file before sharing it. It contains the titles and FreshRSS entry IDs of up to 60 loaded articles. Import the returned JSON to apply grouping, topic tags or a hide decision. This changes the extension’s display, while the original FreshRSS entries and read/favorite flags are preserved.
 
-## Limits and privacy
+[Model setup guide](docs/MODELS.md) covers ChatGPT Desktop, Codex CLI, Claude Desktop, Claude Code, Gemini, hosted APIs and local Ollama. A model is optional. FreshRSS does not call any model automatically.
 
-- Duplicate detection compares titles of **loaded entries**, within 36 hours when dates are available. It is a transparent lexical heuristic, not semantic AI, and can miss paraphrases or group unrelated headlines. A grouped card exposes the other source links. Source-specific views and searches are not grouped. It never changes read/favorite state or deletes entries.
-- Full text does not execute page JavaScript, bypass subscriptions or guarantee extraction from every site. It refuses private/reserved IPs, IP literals, non-HTTPS sources and unapproved redirect hosts. Source replies are capped at 3 MiB and four attempts within a 16-second fetch deadline (DNS lookup timing is controlled by the OS).
-- Embedded videos can fail because of publisher restrictions, regional availability, cookies or Safari content blockers. Premium behavior depends on the embedded player and browser, not this extension. YouTube Music or browser blocking rules are outside this package.
-- Channel/source icons use the favicon FreshRSS already provides; this does not scrape private channel profiles or export subscriptions.
-- No telemetry, trackers, external fonts, model APIs or scheduled workers are included. Reading a source loads its images/videos; full-text requests contact the explicitly allowed source. Bookmark/download actions contact the service you configure.
-- Appearance choices live in this browser's local storage (a saved Nautilus choice from 0.1.0 opens as Luxury); category/service preferences use FreshRSS per-user extension settings.
-- No research or market-data module, server addresses, account credentials, subscription cookies, database, private feeds or runtime caches are distributed.
+### Linkding and full text
 
-## Uninstall
+For Linkding, enter your own new-bookmark page URL in the settings. The save button opens that page with the article URL and title. Linkding handles its own login.
 
-Disable Content Studio in FreshRSS, then remove its extension folder. Feeds, articles, favorites and categories stay intact. Browser appearance preferences use `content-studio-theme` and `content-studio-tone`; delete these local-storage keys if desired. Cached full-text attributes may remain until entries are purged; the extension does not erase article records.
+For full text, first enable the feature and list the exact allowed public HTTPS hostnames, including any redirect destinations. If a source needs a custom article XPath, use a single XPath or map hostnames to XPath strings. Unsupported, restricted or inaccessible pages keep their feed summaries. The full-text cache lasts 24 hours.
 
-## Development and verification
+## Development and removal
 
-```sh
-node tests/core.test.js
-php tests/reader.test.php
-php tests/controller.test.php
-php tests/settings.test.php
-python3 tools/check_release.py
-```
+Disable Content Studio in FreshRSS to restore the standard view. Existing feed entries, favorites and categories stay in FreshRSS. To remove stored playback or model classifications, use the clear buttons before disabling the extension.
 
-The PHP content tests need DOM and mbstring. For validation with the actual FreshRSS sanitizer:
-
-```sh
-php tests/reader.test.php /path/to/FreshRSS
-```
-
-Run PHP syntax checks on all PHP/PHTML files before release. `tests/seed-demo.php` is **only for disposable installations** and writes synthetic demo categories/articles to a user named `demo`. Never run it on a personal or production database.
-
-See [test report](docs/TEST-REPORT.md), [release guide](docs/RELEASING.md) and [security notes](SECURITY.md).
-
-## Attribution and license
-
-GPL-3.0-or-later; see [LICENSE](LICENSE) and [NOTICE](NOTICE).
-
-The focused viewing/reading idea was inspired by [Youlag](https://github.com/civilblur/youlag). The distribution uses an independent interface/controller and does not include Youlag's minified assets. The theme CSS was adapted from the original personal Content Hub appearance stylesheet. FreshRSS is a separate project; see its [extension documentation](https://freshrss.github.io/FreshRSS/en/developers/03_Backend/05_Extensions.html).
-
-Watch-inspired theme names describe visual references only. No watch photos, logos, proprietary fonts or affiliation with watch manufacturers are included.
+Run the checks in [the release guide](docs/RELEASING.md). For data boundaries and reporting a security issue, see [SECURITY.md](SECURITY.md). The code is GPL-3.0-or-later. See [LICENSE](LICENSE) and [NOTICE](NOTICE).

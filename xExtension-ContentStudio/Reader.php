@@ -32,19 +32,19 @@ final class StudioReader {
   $parts=[];foreach(explode('/',$path) as $part){if($part==='..')array_pop($parts);elseif($part!==''&&$part!=='.')$parts[]=$part;}
   return $origin.'/'.implode('/',$parts);
  }
- public static function fetch(string $url,array $hosts): array {
+ public static function fetch(string $url,array $hosts,string $types='text/html|application/xhtml\\+xml',int $limit=self::LIMIT): array {
   $deadline=microtime(true)+16;
   for($hop=0;$hop<4;$hop++){
    [$host,$ip]=self::validate($url,$hosts);$body='';$location='';$oversize=false;
    $remaining=(int)ceil($deadline-microtime(true));if($remaining<1)throw new RuntimeException('fetch_failed');
    $curl=curl_init($url);$resolveIp=str_contains($ip,':')?'['.$ip.']':$ip;
-   curl_setopt_array($curl,[CURLOPT_FOLLOWLOCATION=>false,CURLOPT_PROXY=>'',CURLOPT_PROTOCOLS=>CURLPROTO_HTTPS,CURLOPT_CONNECTTIMEOUT=>min(5,$remaining),CURLOPT_TIMEOUT=>$remaining,CURLOPT_RESOLVE=>[$host.':443:'.$resolveIp],CURLOPT_USERAGENT=>'ContentStudio/0.1 public-reader',CURLOPT_ENCODING=>'',CURLOPT_SSL_VERIFYPEER=>true,CURLOPT_SSL_VERIFYHOST=>2,
+   curl_setopt_array($curl,[CURLOPT_FOLLOWLOCATION=>false,CURLOPT_PROXY=>'',CURLOPT_PROTOCOLS=>CURLPROTO_HTTPS,CURLOPT_CONNECTTIMEOUT=>min(5,$remaining),CURLOPT_TIMEOUT=>$remaining,CURLOPT_RESOLVE=>[$host.':443:'.$resolveIp],CURLOPT_USERAGENT=>'ContentStudio/1.0',CURLOPT_ENCODING=>'',CURLOPT_SSL_VERIFYPEER=>true,CURLOPT_SSL_VERIFYHOST=>2,
     CURLOPT_HEADERFUNCTION=>static function($ch,$line)use(&$location){if(stripos($line,'Location:')===0)$location=trim(substr($line,9));return strlen($line);},
-    CURLOPT_WRITEFUNCTION=>static function($ch,$chunk)use(&$body,&$oversize){if(strlen($body)+strlen($chunk)>self::LIMIT){$oversize=true;return 0;}$body.=$chunk;return strlen($chunk);}]);
+    CURLOPT_WRITEFUNCTION=>static function($ch,$chunk)use(&$body,&$oversize,$limit){if(strlen($body)+strlen($chunk)>$limit){$oversize=true;return 0;}$body.=$chunk;return strlen($chunk);}]);
    $ok=curl_exec($curl);$status=curl_getinfo($curl,CURLINFO_RESPONSE_CODE);$type=(string)curl_getinfo($curl,CURLINFO_CONTENT_TYPE);curl_close($curl);
    if($oversize)throw new RuntimeException('too_large');if($ok===false)throw new RuntimeException('fetch_failed');
    if($status>=300&&$status<400&&$location!==''){$url=self::absolute($url,$location);continue;}
-   if($status!==200||!preg_match('~^(?:text/html|application/xhtml\+xml)\b~i',$type))throw new RuntimeException('fetch_failed');
+   if($status!==200||!preg_match('~^(?:'.$types.')(?:\s*;|$)~i',$type))throw new RuntimeException('fetch_failed');
    return ['html'=>$body,'url'=>$url];
   }throw new RuntimeException('fetch_failed');
  }

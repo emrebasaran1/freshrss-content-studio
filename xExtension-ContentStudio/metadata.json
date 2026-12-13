@@ -1,8 +1,8 @@
 {
   "name": "Content Studio",
   "author": "Content Studio contributors",
-  "description": "Four appearances, four content streams, focused reading and deliberate video playback.",
-  "version": "0.2.2",
+  "description": "Five FreshRSS streams, synchronized playback, configurable indicators and optional news review.",
+  "version": "1.0.0",
   "entrypoint": "ContentStudio",
   "type": "user"
 }

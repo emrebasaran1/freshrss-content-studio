@@ -1,14 +1,20 @@
-# Publishing to GitHub
+# Release checklist
 
-This folder is the repository root for [emrebasaran1/freshrss-content-studio](https://github.com/emrebasaran1/freshrss-content-studio).
+From a clean checkout, run these checks with PHP DOM, mbstring and cURL available:
 
-1. Update the version, changelog and installation links for the release.
-2. Upload/commit this folder's source and documentation. Do not upload any personal FreshRSS `data/` directory, account settings, real OPML exports or source article cache.
-3. Run the checks in `README.md` and `python3 tools/check_release.py`.
-4. Review `NOTICE`, `LICENSE`, installation instructions and `docs/TEST-REPORT.md`.
-5. Create tag/release `v0.2.2` and attach the installable `content-studio-0.2.2.zip` from `dist/`.
-6. Enable GitHub private vulnerability reporting if desired. An issue template is included.
+~~~sh
+find xExtension-ContentStudio tests -type f \( -name '*.php' -o -name '*.phtml' \) -exec php -l {} \;
+for file in xExtension-ContentStudio/static/*.js; do node --check "$file"; done
+node tests/core.test.js
+php tests/reader.test.php
+php tests/controller.test.php
+php tests/settings.test.php
+php tests/state.test.php
+python3 tests/news_review.test.py
+python3 tools/build_release.py
+python3 tools/check_release.py --archives
+~~~
 
-The installable ZIP contains `xExtension-ContentStudio/` and the license/notices. The repository includes source, tests and maintenance documentation. It contains no credentials, subscriptions or runtime data. The screenshots in `docs/` were taken in a disposable installation running a private copy of the maintainer's own subscriptions; no database or account data is part of the repository.
+Use a disposable FreshRSS installation with the extension mounted and a dummy user named demo to exercise the real interface. The synthetic seed is tests/seed-demo.php. Never run the seed against a personal or production database. Check article panels, the playback close/continue paths, podcast enclosures, account isolation, the model JSON import and indicators. Make any screenshots from this disposable account.
 
-The extension has not been submitted to the FreshRSS extension catalog. Browser/provider restrictions on embedded playback and source-specific extraction remain documented limitations.
+The package builder uses an explicit source and installation manifest. Review the Git diff and verify the actual ZIPs with the archive check. Upload content-studio-1.0.0.zip, content-studio-source-1.0.0.zip and SHA256SUMS to GitHub release v1.0.0 after approval. Keep data directories, feed lists, cache, provider settings and user media outside the repository.
